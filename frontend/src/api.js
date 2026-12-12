@@ -1,10 +1,12 @@
+const API_BASE = (
+  import.meta.env.VITE_API_URL || '/api'
+).replace(/\/+$/, '')
 
 export async function api(
   endpoint,
   method = 'GET',
   data = null
 ) {
-
   const token = localStorage.getItem('access')
 
   const headers = {
@@ -25,7 +27,7 @@ export async function api(
   }
 
   const response = await fetch(
-    `/api/${endpoint}/`,
+    `${API_BASE}/${endpoint}/`,
     options
   )
 
